@@ -1,0 +1,553 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Italian Address Registry",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/areas": {
+            "get": {
+                "summary": "List all areas",
+                "operationId": "f87563ee6b59cb96f039cb280e3980e7",
+                "responses": {
+                    "200": {
+                        "description": "List of areas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Area"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/areas/{id}/regions": {
+            "get": {
+                "summary": "List regions in an area",
+                "operationId": "d51e514b4bfd5db3b153334a82c9b81f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Regions list in an area",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Region"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cities/{id}": {
+            "get": {
+                "summary": "Get city",
+                "operationId": "66895e6444f1cc571a8597eb82dca4e6",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "City object",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/City"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "City not found"
+                    }
+                }
+            }
+        },
+        "/api/cities/{cadastralCode}": {
+            "get": {
+                "summary": "Get city by cadastral code",
+                "operationId": "659c933340b4e221ec8a7582125a5042",
+                "parameters": [
+                    {
+                        "name": "cadastralCode",
+                        "in": "path",
+                        "description": "Cadastral code (format: A123)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{1}[0-9]{3}$",
+                            "example": "A123"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "City object",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/City"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "City not found"
+                    }
+                }
+            }
+        },
+        "/api/cities/{id}/streets": {
+            "get": {
+                "summary": "List streets in a city",
+                "operationId": "d06e757cbae496179a01288852a5f1ba",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Street list in a city",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Street"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cities/{id}/zipcodes": {
+            "get": {
+                "summary": "List zipcodes for a city",
+                "operationId": "1b6d19bcee75bcbe7df6cef134a52d85",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Zip code list for a city",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ZipCode"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/provinces": {
+            "get": {
+                "summary": "List all provinces",
+                "operationId": "bb84f33d9014639c6745aea8245a8807",
+                "responses": {
+                    "200": {
+                        "description": "List of provinces",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Area"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/provinces/{id}/cities": {
+            "get": {
+                "summary": "List cities in a province",
+                "operationId": "5524a78d54d4e57695cd2e405a02173a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "City list in a province",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/City"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/regions": {
+            "get": {
+                "summary": "List all regions",
+                "operationId": "a447a8d1f3fabd82994836736099b5d4",
+                "responses": {
+                    "200": {
+                        "description": "List of regions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Area"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/regions/{id}/provinces": {
+            "get": {
+                "summary": "List provinces in an region",
+                "operationId": "bf8dae5ef70d1234762d5b48a3290c68",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Province list in a region",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Province"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/streets/{id}/numbers": {
+            "get": {
+                "summary": "List all street numbers for a city",
+                "operationId": "90fa7f372d689161cb586dbd0e1fb375",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Street numbers list for a Street",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/StreetNumber"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/zipcodes/{code}/cities": {
+            "get": {
+                "summary": "List cities by zipcode",
+                "operationId": "71325036851a67816bae29d57691eec0",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "City list for a zipcode",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/City"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Area": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "friendlyName": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "City": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "cadastralCode": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "nameUniversal": {
+                        "type": "string"
+                    },
+                    "friendlyName": {
+                        "type": "string"
+                    },
+                    "nameForeign": {
+                        "type": "string"
+                    },
+                    "isProvinceCapital": {
+                        "type": "boolean"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    },
+                    "istatProgressiveNumber": {
+                        "type": "string"
+                    },
+                    "codeAlphanumeric": {
+                        "type": "string"
+                    },
+                    "codeNumeric": {
+                        "type": "string"
+                    },
+                    "codeNumeric20102016": {
+                        "type": "string"
+                    },
+                    "codeNumeric20062009": {
+                        "type": "string"
+                    },
+                    "codeNumeric19952005": {
+                        "type": "string"
+                    },
+                    "nuts12021": {
+                        "type": "string"
+                    },
+                    "nuts22021": {
+                        "type": "string"
+                    },
+                    "nuts32021": {
+                        "type": "string"
+                    },
+                    "nuts22024": {
+                        "type": "string"
+                    },
+                    "nuts32024": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Province": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "codeHistoric": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "friendlyName": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "integer"
+                    },
+                    "automotiveAcronym": {
+                        "type": "string",
+                        "maxLength": 2,
+                        "minLength": 2
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "Region": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "friendlyName": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Street": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "progressiveMumber": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "codeInCity": {
+                        "type": "string"
+                    },
+                    "codeIstat": {
+                        "type": "string"
+                    },
+                    "countEntrances": {
+                        "type": "integer"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "StreetNumber": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "civicNumber": {
+                        "type": "string"
+                    },
+                    "exponent": {
+                        "type": "string"
+                    },
+                    "metric": {
+                        "type": "string"
+                    },
+                    "progressiveNumber": {
+                        "type": "string"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "StreetQualifier": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "ZipCode": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "zipcode": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    }
+}
